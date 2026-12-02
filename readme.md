@@ -33,8 +33,8 @@ The available locales are `@aboutbits/yup-locales/de`, `@aboutbits/yup-locales/e
 
 Requirements:
 
-- `yup` 1.7 or later
-- The package is ESM only. It needs Node.js 26, or a bundler that supports package `exports`.
+- `yup` 1.7 or a later 1.x version
+- The package is ESM only. It needs Node.js 26. Bundlers resolve it through the package `exports`.
 - TypeScript projects need `moduleResolution` set to `bundler`, `node16` or `nodenext`.
 
 ## Build & Publish
