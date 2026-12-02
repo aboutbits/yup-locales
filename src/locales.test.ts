@@ -4,6 +4,7 @@ import de from './de'
 import en from './en'
 import itLocale from './it'
 import ru from './ru'
+import root, { mixed as rootMixed } from './index'
 
 const locales = { de, en, it: itLocale, ru }
 
@@ -30,5 +31,12 @@ describe.each(Object.entries(locales))('%s', (_, locale) => {
     ).rejects.toThrow(
       (locale.object.exact as string).replace('${properties}', 'b'),
     )
+  })
+})
+
+describe('package root', () => {
+  it('re-exports the English locale', () => {
+    expect(root).toBe(en)
+    expect(rootMixed).toBe(en.mixed)
   })
 })
