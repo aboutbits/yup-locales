@@ -76,6 +76,6 @@
     "yup": "^1.7.1"
   },
   "peerDependencies": {
-    "yup": "^1.0.0"
+    "yup": "^1.7.0"
   }
 }
