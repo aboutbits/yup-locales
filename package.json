@@ -31,22 +31,11 @@
   "sideEffects": false,
   "type": "module",
   "exports": {
-    "./de": {
-      "types": "./dist/de.d.ts",
-      "default": "./dist/de.js"
-    },
-    "./en": {
-      "types": "./dist/en.d.ts",
-      "default": "./dist/en.js"
-    },
-    "./it": {
-      "types": "./dist/it.d.ts",
-      "default": "./dist/it.js"
-    },
-    "./ru": {
-      "types": "./dist/ru.d.ts",
-      "default": "./dist/ru.js"
-    },
+    ".": "./dist/index.js",
+    "./de": "./dist/de.js",
+    "./en": "./dist/en.js",
+    "./it": "./dist/it.js",
+    "./ru": "./dist/ru.js",
     "./package.json": "./package.json"
   },
   "files": [
