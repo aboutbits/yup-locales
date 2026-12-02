@@ -31,7 +31,11 @@ setLocale(it)
 
 The available locales are `@aboutbits/yup-locales/de`, `@aboutbits/yup-locales/en`, `@aboutbits/yup-locales/it` and `@aboutbits/yup-locales/ru`. Each one also exports its message groups (`mixed`, `string`, `number`, …) as named exports.
 
-The package requires `yup` 1.x and is published as ESM only. TypeScript projects need `"moduleResolution": "bundler"`, `"node16"` or `"nodenext"` to resolve the entry points.
+Requirements:
+
+- `yup` 1.x
+- The package is ESM only. It needs Node.js 26, or a bundler that supports package `exports`.
+- TypeScript projects need `moduleResolution` set to `bundler`, `node16` or `nodenext`.
 
 ## Build & Publish
 
