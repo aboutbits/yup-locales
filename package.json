@@ -52,7 +52,7 @@
   "homepage": "https://github.com/aboutbits/yup-locales#readme",
   "engines": {
     "npm": ">=11",
-    "node": "^26"
+    "node": ">=26"
   },
   "devDependencies": {
     "@aboutbits/eslint-config": "^6.2.0",
