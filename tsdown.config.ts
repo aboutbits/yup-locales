@@ -5,7 +5,7 @@ export default defineConfig({
   entry: ['src/index.ts', 'src/de.ts', 'src/en.ts', 'src/it.ts', 'src/ru.ts'],
   format: 'esm',
   platform: 'neutral',
-  target: 'es2022',
+  target: 'es2025',
   dts: true,
   exports: true,
   tsconfig: 'tsconfig.json',
