@@ -1,24 +1,26 @@
-import {
+import type {
   ArrayLocale,
   BooleanLocale,
   DateLocale,
-  LocaleObject,
+  Locale,
   MixedLocale,
   NumberLocale,
   ObjectLocale,
   StringLocale,
-} from 'yup/es/locale'
+  TupleLocale,
+} from './types'
 
-export const mixed: Required<MixedLocale> = {
+export const mixed: MixedLocale = {
   default: 'Недопустимое значение',
   required: 'Обязательное поле',
   defined: 'Обязательное поле',
   oneOf: 'Одно из: ${values}',
   notOneOf: 'Не одно из: ${values}',
+  notNull: 'Обязательное поле',
   notType: 'Недопустимый тип',
 }
 
-export const string: Required<StringLocale> = {
+export const string: StringLocale = {
   length: 'Должно содержать ровно ${length} символов',
   min: 'Минимум ${min} символов',
   max: 'Максимум ${max} символов',
@@ -26,12 +28,16 @@ export const string: Required<StringLocale> = {
   email: 'Недопустимый email',
   url: 'Недопустимый URL',
   uuid: 'Недопустимый UUID',
+  datetime: 'Недопустимые дата и время',
+  datetime_offset: 'Должно быть датой и временем в UTC',
+  datetime_precision:
+    'Секунды должны иметь ровно ${precision} знаков после запятой',
   trim: 'Не обрезано',
   lowercase: 'Только строчные буквы',
   uppercase: 'Только заглавные буквы',
 }
 
-export const number: Required<NumberLocale> = {
+export const number: NumberLocale = {
   min: 'Минимум: ${min}',
   max: 'Максимум: ${max}',
   lessThan: 'Меньше ${less}',
@@ -41,7 +47,7 @@ export const number: Required<NumberLocale> = {
   integer: 'Только числа',
 }
 
-export const date: Required<DateLocale> = {
+export const date: DateLocale = {
   min: 'Позже ${min}',
   max: 'Раньше ${max}',
 }
@@ -50,17 +56,22 @@ export const boolean: BooleanLocale = {
   isValue: 'Должно быть ${value}',
 }
 
-export const object: Required<ObjectLocale> = {
+export const object: ObjectLocale = {
   noUnknown: 'Неизвестное значение',
+  exact: 'Неизвестные свойства: ${properties}',
 }
 
-export const array: Required<ArrayLocale> = {
+export const tuple: TupleLocale = {
+  notType: 'Недопустимый тип',
+}
+
+export const array: ArrayLocale = {
   min: 'Минимум ${min} элементов',
   max: 'Не более ${max} элементов',
   length: 'Ровно ${length} элементов',
 }
 
-export default {
+const locale: Locale = {
   mixed,
   string,
   number,
@@ -68,4 +79,7 @@ export default {
   object,
   array,
   boolean,
-} as LocaleObject
+  tuple,
+}
+
+export default locale

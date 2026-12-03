@@ -29,6 +29,24 @@ import it from '@aboutbits/yup-locales/it'
 setLocale(it)
 ```
 
+The available locales are `@aboutbits/yup-locales/de`, `@aboutbits/yup-locales/en`, `@aboutbits/yup-locales/it` and `@aboutbits/yup-locales/ru`. Each one also exports its message groups (`mixed`, `string`, `number`, …) as named exports.
+
+Requirements:
+
+- `yup` 1.7 or a later 1.x version
+- The package is ESM only. It needs Node.js 26 or later. Bundlers resolve it through the package `exports`.
+- TypeScript projects need `moduleResolution` set to `bundler`, `node16` or `nodenext`.
+- Jest setups that run as CommonJS must transform the package. With `next/jest`, add it to `transpilePackages` in the Next.js config:
+
+  ```js
+  // next.config.mjs
+  export default {
+    transpilePackages: ['@aboutbits/yup-locales'],
+  }
+  ```
+
+  Plain Jest needs a `transformIgnorePatterns` entry that leaves the package out, for example `['/node_modules/(?!@aboutbits/yup-locales)']`.
+
 ## Build & Publish
 
 To build and publish the package, visit the GitHub Actions page of the repository.
